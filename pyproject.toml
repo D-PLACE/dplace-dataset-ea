@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cldfbench_ea"
+license-files = ["LICENSE"]
+dependencies = [
+    "cldfbench[glottolog]",
+    "pydplace>=4.0.0",
+]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+test = ["pytest-cldf"]
+
+[project.entry-points."cldfbench.dataset"]
+ea = "cldfbench_ea:Dataset"
+
+[tool.setuptools]
+py-modules = ["cldfbench_ea"]
+include-package-data = true
+
+[tool.pytest.ini_options]
+testpaths = ["test.py"]
+addopts = "--cldf-metadata=cldf/StructureDataset-metadata.json"
